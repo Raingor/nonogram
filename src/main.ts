@@ -172,7 +172,7 @@ function levelListMarkup(): string {
       const best = state.save.completed[level.id];
       return `<button type="button" class="level-item${active ? ' active' : ''}${completed ? ' completed' : ''}" data-level="${level.id}" aria-label="${level.name}${completed ? '，已通关' : ''}">
         <span class="level-name">${level.name}</span>
-        <span class="level-meta">${level.size}×${level.size}${completed ? ` · ${formatDuration(best!)}` : ''}</span>
+        <span class="level-meta">${level.theme ?? (level.size === 5 ? '初见格纸' : '森林点心')} · ${level.size}×${level.size}${completed ? ` · ${formatDuration(best!)}` : ''}</span>
       </button>`;
     })
     .join('');

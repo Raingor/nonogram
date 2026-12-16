@@ -22,8 +22,10 @@ import {
 } from './game';
 
 describe('关卡生成与提示', () => {
-  it('内置至少 6 个关卡，尺寸都在合法范围', () => {
-    expect(levels().length).toBeGreaterThanOrEqual(6);
+  it('内置至少 15 个主题关卡，尺寸都在合法范围', () => {
+    expect(levels().length).toBeGreaterThanOrEqual(15);
+    expect(new Set(levels().map(level => level.id)).size).toBe(levels().length);
+    expect(new Set(levels().map(level => level.theme).filter(Boolean)).size).toBeGreaterThanOrEqual(3);
     for (const level of levels()) {
       expect([5, 10]).toContain(level.size);
     }

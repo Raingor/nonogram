@@ -25,7 +25,7 @@ try {
   const desktop = await setup();
   check('desktop loads title and board', await desktop.title().then(t => t.includes('数织')) && await desktop.locator('.cell').count() === 25);
   check('desktop has no horizontal overflow', await desktop.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  check('desktop shows 6 level entries', await desktop.locator('.level-item').count() === 6);
+  check('desktop shows 15 level entries', await desktop.locator('.level-item').count() === 15);
   check('desktop bear image loads', await desktop.locator('.companion img').evaluate(el => el.complete && el.naturalWidth > 0));
   await desktop.locator('[data-row="0"][data-col="0"]').click();
   check('left click fills a cell', await desktop.locator('[data-row="0"][data-col="0"]').getAttribute('class').then(v => v.includes('filled')));
@@ -65,7 +65,7 @@ try {
   check('completing heart shows result dialog', await desktop.locator('#result').isVisible());
   const saved = await desktop.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
   check('victory persists best time in localStorage', saved && saved.completed && typeof saved.completed.heart === 'number');
-  check('completion recorded count shows 1/6', await desktop.locator('.stats').textContent().then(t => t.includes('1/6')));
+  check('completion recorded count shows 1/15', await desktop.locator('.stats').textContent().then(t => t.includes('1/15')));
   await desktop.screenshot({ path: `${out}/desktop-1440.png`, fullPage: true });
   await desktop.locator('#next-level').click();
   check('next level starts fresh star board', await desktop.locator('#result').isHidden() && await desktop.locator('#board-heading').textContent().then(t => t.includes('星星糖')));
