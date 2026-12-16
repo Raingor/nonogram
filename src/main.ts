@@ -18,6 +18,7 @@ import {
   type SaveData,
 } from './game';
 import { defaultSave, parseSave, safeLoad, safePersist, STORAGE_KEY } from './storage';
+import { awardGamePoints, mountPointsPanel } from './points';
 import {
   bearIcon,
   brushIcon,
@@ -51,6 +52,8 @@ interface GameState {
 }
 
 let state: GameState;
+let runId = crypto.randomUUID();
+mountPointsPanel('数织');
 
 function loadSave(): SaveData {
   try {
@@ -85,6 +88,7 @@ function startTimer(): void {
 }
 
 function selectLevel(id: string): void {
+  runId = crypto.randomUUID();
   const level = levels().find((item) => item.id === id) ?? levels()[0];
   const save = { ...state.save, lastLevel: level.id };
   persist(save);
@@ -347,6 +351,7 @@ function undo(): void {
 }
 
 function reset(): void {
+  runId = crypto.randomUUID();
   state.board = createBoard(state.level.size);
   state.undoStack = [];
   state.solved = false;
@@ -371,6 +376,7 @@ function hint(): void {
         announce(`提示：${cellLabel(row, col)} 已填色`);
         if (isSolved(state.board, state.solution)) {
           state.solved = true;
+          awardGamePoints('nonogram', runId);
           stopTimer();
           const best = updateBest(state.save.completed, state.level.id, state.elapsedMs);
           persist({ ...state.save, completed: best, lastLevel: state.level.id });
